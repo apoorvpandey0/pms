@@ -1,11 +1,14 @@
 package com.pms.patient_service.service;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
 import com.pms.patient_service.dto.PatientRequestDTO;
 import com.pms.patient_service.dto.PatientResponseDTO;
+import com.pms.patient_service.dto.PatientUpdateDTO;
 import com.pms.patient_service.exception.EmailAlreadyExistsException;
 import com.pms.patient_service.mapper.PatientMapper;
 import com.pms.patient_service.model.Patient;
@@ -34,5 +37,29 @@ public class PatientService {
         Patient patient = PatientMapper.toPatient(patientRequestDTO);
         Patient savedPatient = patientRepository.save(patient);
         return PatientMapper.toPatientResponseDTO(savedPatient);
+    }
+
+    public PatientResponseDTO updatePatient(UUID patientId, PatientUpdateDTO patientUpdateDTO) {
+        Patient existingPatient = patientRepository.findById(patientId)
+                .orElseThrow(() -> new RuntimeException("Patient not found with ID: " + patientId));
+    
+        existingPatient.setName(patientUpdateDTO.getName());
+        existingPatient.setAddress(patientUpdateDTO.getAddress());
+        existingPatient.setDateOfBirth(LocalDate.parse(patientUpdateDTO.getDateOfBirth()));
+
+        Patient savedPatient = patientRepository.save(existingPatient);
+        return PatientMapper.toPatientResponseDTO(savedPatient);
+    }
+
+    public void deletePatient(UUID patientId) {
+        if (!patientRepository.existsById(patientId)) {
+            throw new RuntimeException("Patient not found with ID: " + patientId);
+        }
+        patientRepository.deleteById(patientId);
+    }
+    public PatientResponseDTO getPatientById(UUID patientId) {
+        Patient patient = patientRepository.findById(patientId)
+                .orElseThrow(() -> new RuntimeException("Patient not found with ID: " + patientId));
+        return PatientMapper.toPatientResponseDTO(patient);
     }
 }
