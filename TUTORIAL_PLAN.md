@@ -11,11 +11,11 @@ Roadmap for the rest of Chris Blakely's *Java Spring Boot Microservices* course
 - [x] Duplicate email check (`EmailAlreadyExistsException`) + logging
 
 ## 1. Finish patient-service CRUD
-- [ ] `PUT /patients/{id}` — update a patient
-- [ ] `PatientNotFoundException` → 404
-- [ ] `DELETE /patients/{id}`
-- [ ] Validation groups (e.g. `registeredDate` required on create only)
-- [ ] `existsByEmailAndIdNot` so an update can keep its own email
+- [x] `GET /patients/{id}` and `PUT /patients/{id}`
+- [x] `ResourceNotFound` → 404
+- [x] `DELETE /patients/{id}`
+- [x] Separate `PatientUpdateDTO` for updates (instead of validation groups)
+- [x] Badly formatted date → 400
 
 ## 2. API documentation
 - [ ] springdoc-openapi → Swagger UI at `/swagger-ui.html`

@@ -1,5 +1,6 @@
 package com.pms.patient_service.exception;
 
+import java.time.format.DateTimeParseException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -32,9 +33,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(Map.of("email", ex.getMessage()));
     }
 
-    @ExceptionHandler(ResouceNotFound.class)
-    public ResponseEntity<Map<String, String>> handleResourceNotFoundException(ResouceNotFound ex) {
+    @ExceptionHandler(ResourceNotFound.class)
+    public ResponseEntity<Map<String, String>> handleResourceNotFoundException(ResourceNotFound ex) {
         log.warn("Resource not found: {}", ex.getMessage());
         return ResponseEntity.status(404).body(Map.of("error", ex.getMessage()));
+    }
+
+    // Thrown when a date in the request is not in YYYY-MM-DD format
+    @ExceptionHandler(DateTimeParseException.class)
+    public ResponseEntity<Map<String, String>> handleDateTimeParseException(DateTimeParseException ex) {
+        log.warn("Invalid date: {}", ex.getParsedString());
+        return ResponseEntity.badRequest().body(Map.of("dateOfBirth", "Date must be in YYYY-MM-DD format"));
     }
 }
