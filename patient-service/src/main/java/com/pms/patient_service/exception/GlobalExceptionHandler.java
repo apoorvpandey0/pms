@@ -31,4 +31,10 @@ public class GlobalExceptionHandler {
         log.warn("Email already exists: {}", ex.getMessage());
         return ResponseEntity.badRequest().body(Map.of("email", ex.getMessage()));
     }
+
+    @ExceptionHandler(ResouceNotFound.class)
+    public ResponseEntity<Map<String, String>> handleResourceNotFoundException(ResouceNotFound ex) {
+        log.warn("Resource not found: {}", ex.getMessage());
+        return ResponseEntity.status(404).body(Map.of("error", ex.getMessage()));
+    }
 }

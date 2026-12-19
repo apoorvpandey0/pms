@@ -10,6 +10,7 @@ import com.pms.patient_service.dto.PatientRequestDTO;
 import com.pms.patient_service.dto.PatientResponseDTO;
 import com.pms.patient_service.dto.PatientUpdateDTO;
 import com.pms.patient_service.exception.EmailAlreadyExistsException;
+import com.pms.patient_service.exception.ResouceNotFound;
 import com.pms.patient_service.mapper.PatientMapper;
 import com.pms.patient_service.model.Patient;
 import com.pms.patient_service.repository.PatientRepository;
@@ -41,7 +42,7 @@ public class PatientService {
 
     public PatientResponseDTO updatePatient(UUID patientId, PatientUpdateDTO patientUpdateDTO) {
         Patient existingPatient = patientRepository.findById(patientId)
-                .orElseThrow(() -> new RuntimeException("Patient not found with ID: " + patientId));
+                .orElseThrow(() -> new ResouceNotFound("Patient not found with ID: " + patientId));
     
         existingPatient.setName(patientUpdateDTO.getName());
         existingPatient.setAddress(patientUpdateDTO.getAddress());
@@ -53,14 +54,14 @@ public class PatientService {
 
     public String deletePatient(UUID patientId) {
         if (!patientRepository.existsById(patientId)) {
-            throw new RuntimeException("Patient not found with ID: " + patientId);
+            throw new ResouceNotFound("Patient not found with ID: " + patientId);
         }
         patientRepository.deleteById(patientId);
         return "Patient deleted " + patientId + " successfully";
     }
     public PatientResponseDTO getPatientById(UUID patientId) {
         Patient patient = patientRepository.findById(patientId)
-                .orElseThrow(() -> new RuntimeException("Patient not found with ID: " + patientId));
+                .orElseThrow(() -> new ResouceNotFound("Patient not found with ID: " + patientId));
         return PatientMapper.toPatientResponseDTO(patient);
     }
 }
