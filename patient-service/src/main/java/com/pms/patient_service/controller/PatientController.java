@@ -21,8 +21,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import jakarta.validation.Valid;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/patients")
+@Tag(name = "Patient Management", description = "APIs for managing patients")
 public class PatientController {
     private final PatientService patientService;
 
@@ -31,28 +35,33 @@ public class PatientController {
     }
     
     @GetMapping
+    @Operation(summary = "Get all patients", description = "Retrieve a list of all patients")
     public ResponseEntity<List<PatientResponseDTO>> getAllPatients() {
         return ResponseEntity.ok(patientService.getAllPatients());
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Get patient by ID", description = "Retrieve a patient by their unique ID")
     public ResponseEntity<PatientResponseDTO> getPatientById(@PathVariable UUID id) {
         return ResponseEntity.ok(patientService.getPatientById(id));
     }
 
     @PostMapping
+    @Operation(summary = "Create a new patient", description = "Create a new patient with the provided details")
     public ResponseEntity<PatientResponseDTO> createPatient(@Valid @RequestBody PatientRequestDTO patientRequestDTO) {
         PatientResponseDTO createdPatient = patientService.createPatient(patientRequestDTO);
         return ResponseEntity.status(201).body(createdPatient);
     }
 
     @PutMapping("/{id}")
+    @Operation(summary = "Update an existing patient", description = "Update the details of an existing patient by their unique ID")
     public ResponseEntity<PatientResponseDTO> updatePatient(@PathVariable UUID id,
             @Valid @RequestBody PatientUpdateDTO patientUpdateDTO) {
         return ResponseEntity.ok(patientService.updatePatient(id, patientUpdateDTO));
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Delete a patient", description = "Delete a patient by their unique ID")
     public ResponseEntity<Map<String, String>> deletePatient(@PathVariable UUID id) {
         String message = patientService.deletePatient(id);
         return ResponseEntity.ok(Map.of("message", message));

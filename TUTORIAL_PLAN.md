@@ -18,8 +18,8 @@ Roadmap for the rest of Chris Blakely's *Java Spring Boot Microservices* course
 - [x] Badly formatted date → 400
 
 ## 2. API documentation
-- [ ] springdoc-openapi → Swagger UI at `/swagger-ui.html`
-- [ ] `@Tag` / `@Operation` on endpoints
+- [x] springdoc-openapi → Swagger UI at `/swagger-ui.html`
+- [x] `@Tag` / `@Operation` on endpoints
 
 ## 3. Docker + PostgreSQL
 - [ ] Dockerfile for patient-service
