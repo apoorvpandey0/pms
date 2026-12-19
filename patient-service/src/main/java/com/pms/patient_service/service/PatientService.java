@@ -51,11 +51,12 @@ public class PatientService {
         return PatientMapper.toPatientResponseDTO(savedPatient);
     }
 
-    public void deletePatient(UUID patientId) {
+    public String deletePatient(UUID patientId) {
         if (!patientRepository.existsById(patientId)) {
             throw new RuntimeException("Patient not found with ID: " + patientId);
         }
         patientRepository.deleteById(patientId);
+        return "Patient deleted " + patientId + " successfully";
     }
     public PatientResponseDTO getPatientById(UUID patientId) {
         Patient patient = patientRepository.findById(patientId)
